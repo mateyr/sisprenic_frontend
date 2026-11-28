@@ -1,4 +1,3 @@
-import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -16,7 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/auth";
 import { ProblemDetailsError } from "@/lib/api-errors";
-import { DEMO_PASSWORD, DEMO_USERNAME, IS_DEMO_ENABLED } from "@/lib/env";
+import { DEMO_PASSWORD, DEMO_USERNAME } from "@/lib/env";
 import { getDefaultRoute } from "@/lib/menu-utils";
 import { cn } from "@/lib/utils";
 import { useRouter } from "@tanstack/react-router";
@@ -68,16 +67,6 @@ export function LoginForm({
         <CardContent>
           <form onSubmit={handleSubmit}>
             <FieldGroup>
-              {IS_DEMO_ENABLED && (
-                <Alert>
-                  <AlertDescription>
-                    Cuenta demo ya cargada: solo haz clic en{" "}
-                    <strong>Iniciar sesión</strong>. Usuario:{" "}
-                    <strong>{DEMO_USERNAME}</strong> · Contraseña:{" "}
-                    <strong>{DEMO_PASSWORD}</strong>
-                  </AlertDescription>
-                </Alert>
-              )}
               {error && <FieldError>{error}</FieldError>}
               <Field>
                 <FieldLabel htmlFor="userName">Nombre de usuario</FieldLabel>
